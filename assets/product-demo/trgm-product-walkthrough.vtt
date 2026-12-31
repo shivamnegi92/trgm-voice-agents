@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.004
+One clear report. No YAML.
+A walkthrough with illustrative booking-agent data, not a real agent benchmark.
+
+00:00:06.004 --> 00:00:16.007
+Start with three things you know.
+Name the agent, its version, and how many attempts you evaluated.
+
+00:00:16.007 --> 00:00:26.008
+Add results, not guesses.
+Enter response delays. Leave anything you have not measured blank.
+
+00:00:26.008 --> 00:00:35.011
+Missing evidence stays visible.
+Review checks tell you what is missing. Select a check to go straight to its question.
+
+00:00:35.011 --> 00:00:45.013
+Now inspect the complete example.
+The built-in booking fixture is invented software-test data. It is labelled as such.
+
+00:00:45.013 --> 00:00:54.016
+A reporting pass is not an agent score.
+The checker checks reporting requirements. It does not verify measurements or certify safety.
+
+00:00:54.016 --> 00:01:04.019
+Save something people can read.
+Download a readable report to share or print, and keep an editable draft for later.
