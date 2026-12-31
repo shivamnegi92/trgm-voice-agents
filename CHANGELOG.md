@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased — framework-only source checkout
+
+- Keep the optional research corpus local and ignored; stop tracking its files without rewriting previous releases or history.
+- Make framework installation and CI independent of research data. Strict historical archive verification remains available when the complete snapshot is supplied.
+- Pin historical evidence links to v1.2.0 rather than the moving framework branch.
+
 ## v1.2.0 — 2026-11-16
 
 ### Matched corpus and manuscript snapshot

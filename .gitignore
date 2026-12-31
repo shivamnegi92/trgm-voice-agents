@@ -9,3 +9,6 @@ __pycache__/
 .venv/
 trg_eval.egg-info/
 *.egg-info/
+
+# Optional research archive stays local; framework checks do not require it.
+/corpus/

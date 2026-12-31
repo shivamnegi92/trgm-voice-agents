@@ -6,6 +6,10 @@ to find a performance improvement or cite the authors to submit a report.
 downloads, author-written reports and expressions of interest are not independent
 scientific use. Do not label a report independent without disclosing involvement.
 
+## Local research data
+
+The corpus is optional local research data and intentionally ignored. Do not force-add it to a framework PR. For a research correction, file an issue naming the archived release, paper ID and primary-source evidence; do not attach PDFs. Framework tests and package installation must work without research files. Existing history and release archives are preserved.
+
 ## Choose a contribution
 
 1. **Corpus correction:** identify `paper_id`, disputed field, replacement,

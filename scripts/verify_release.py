@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Verify versioned corpus invariants and published file checksums (no network)."""
+"""Check frozen release assets; --framework checks only required framework assets."""
+import argparse
 from collections import Counter
 import csv
 import hashlib
@@ -27,15 +28,24 @@ def validate_identifiers(rows):
             raise ValueError(f"Unknown source identifier: {identifier}")
 
 
-def verify(root=ROOT):
-    manifest = json.loads((root / "release_manifest.json").read_text())
-    version = manifest["version"]
+def verify_checksums(root, manifest, *, framework=False):
+    checked = 0
     for name, expected in manifest["sha256"].items():
         path = root / name
         if path.resolve().is_relative_to(root.resolve()) is False:
             raise ValueError("Manifest path escapes repository")
+        if framework and name.startswith("corpus/"):
+            continue
+        if not path.is_file():
+            raise ValueError(f"Missing release asset: {name}; restore required assets for this verification mode")
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Release checksum mismatch: {name}")
+        checked += 1
+    return checked
+
+
+def verify_versions(root, manifest):
+    version = manifest["version"]
     citation = yaml.safe_load((root / "CITATION.cff").read_text())
     if str(citation["version"]) != version:
         raise ValueError("Citation and manifest versions disagree")
@@ -43,6 +53,23 @@ def verify(root=ROOT):
     module = (root / "trg_eval/__init__.py").read_text()
     if f'version = "{version}"' not in package or f'__version__ = "{version}"' not in module:
         raise ValueError("Package versions disagree")
+
+
+def verify_framework(root=ROOT):
+    """Verify required files, without claiming that absent research assets passed."""
+    manifest = json.loads((root / "release_manifest.json").read_text())
+    checked = verify_checksums(root, manifest, framework=True)
+    verify_versions(root, manifest)
+    print(f"Framework v{manifest['version']}: {checked} framework checksums verified; "
+          "optional frozen corpus NOT verified (run without --framework to verify the full archive)")
+
+
+def verify(root=ROOT):
+    """Strict frozen-release check: every manifest asset is mandatory."""
+    manifest = json.loads((root / "release_manifest.json").read_text())
+    version = manifest["version"]
+    verify_checksums(root, manifest)
+    verify_versions(root, manifest)
     rows = list(csv.DictReader(io.StringIO((root / "corpus/voice_agent_corpus.csv").read_text())))
     if rows != json.loads((root / "corpus/voice_agent_corpus.json").read_text()):
         raise ValueError("CSV/JSON mismatch")
@@ -66,4 +93,11 @@ def verify(root=ROOT):
 
 
 if __name__ == "__main__":
-    verify()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--framework", action="store_true",
+                        help="verify required framework assets only, not the frozen research archive")
+    args = parser.parse_args()
+    try:
+        (verify_framework if args.framework else verify)()
+    except ValueError as exc:
+        parser.exit(1, f"error: {exc}\n")

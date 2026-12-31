@@ -68,7 +68,7 @@ benchmark map provide traceable evidence for the reporting requirements.
 
 ```
 BENCHMARKS.md                generated benchmark map (scripts/build_benchmark_map.py)
-corpus/
+corpus/                     optional local research archive; ignored, not shipped
   voice_agent_corpus.csv     140 artifacts, 19 fields
   voice_agent_corpus.json    same data, machine-readable
   schema.md                  field definitions
@@ -123,8 +123,18 @@ reproduction checklist, independent-use evidence requirements and a pilot invita
 ## Research and provenance
 
 The framework is backed by a versioned research collection and benchmark map.
+The corpus is optional local research data: it is ignored and is not included in
+current source snapshots or packages. The framework, templates, example reports
+and reference protocol work without it. Historical data remains available in the
+[archived v1.2.0 snapshot](https://github.com/shivamnegi92/trgm-voice-agents/tree/v1.2.0/corpus);
+existing releases and Git history have not been rewritten.
 
-**Release v1.2.0 (2026-11-16): 140 artifacts = 136 primary + 3 positioning +
+For a framework-only checkout, run `python scripts/verify_release.py --framework`.
+This verifies required framework assets and explicitly does **not** verify the
+corpus. Full archive verification without that flag requires the complete local
+research snapshot. Do not force-add research files to this repository.
+
+**Archived research release v1.2.0 (2026-11-16): 140 artifacts = 136 primary + 3 positioning +
 1 methodological source**, cutoff October 2, 2026. Includes 91 evaluation and
 11 meta-evaluation works, two-axis coding, TRG report version 2, and the optional
 TRG-Ref 0.1 measurement protocol/analyzer. Metadata and provenance match the
@@ -144,15 +154,16 @@ Component Quality to Grounded Outcomes*](https://arxiv.org/abs/2609.30798) (arXi
 
 ## No PDFs here, by design
 
-This corpus ships **metadata only**. PDF-text scanning finds explicit
+The archived research snapshot contains **metadata only**, not source PDFs. PDF-text scanning finds explicit
 paper-scoped grants among 140 artifacts (two grants found). The other 138 state no paper-scoped grant in the PDF;
 that does not establish their host licence. Dataset or model licence mentions
 do not grant rights on the paper. No PDFs are redistributed, irrespective of
 classification (see `corpus/licence_audit.csv`).
 
-So instead of hosting papers we should not host, we ship their **SHA-256
-hashes**. You fetch from the original source, and verify you received the
-identical artefact the survey analysed:
+The optional archive records **SHA-256 hashes** instead of redistributing source
+papers. After supplying the historical metadata locally, the research commands
+below fetch originals and check whether their bytes match the analyzed artifact.
+They are not required to install or use the framework:
 
 ```bash
 python3 scripts/fetch_corpus.py           # fetch all 140, verify each hash
@@ -212,7 +223,7 @@ Exit code is 0 when compliant and 1 when not, so it drops into CI.
 ```bash
 pip install -e .
 trg-validate my_report.yaml
-trg-leaderboard          # regenerates corpus/leaderboard.md and .csv
+trg-leaderboard          # generates ignored local comparison files; no archive input required
 ```
 
 The four worked examples remain legacy reports populated from their original
@@ -230,8 +241,10 @@ comparison than stitching together three vendors' self-reported numbers,
 each measured a different way, which is exactly the problem TRG exists to
 surface.
 
-[Full generated table: `corpus/leaderboard.md`](corpus/leaderboard.md) -
-regenerate it any time with `trg-leaderboard` after adding your own system.
+[Archived generated comparison table](https://github.com/shivamnegi92/trgm-voice-agents/blob/v1.2.0/corpus/leaderboard.md).
+`trg-leaderboard` can generate a local table from the example reports without the
+research archive; its legacy outputs under the ignored local research directory
+are generated reports, not a restored or verified 140-source archive.
 
 TRG deliberately does not rank these into a single score. It reports which
 axes are covered and with what values, so *you* compare like-for-like

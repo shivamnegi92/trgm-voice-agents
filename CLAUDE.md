@@ -1,9 +1,11 @@
 # Contributor guidance
 
-Public metadata-only companion to arXiv:2609.30798, an unreviewed preprint.
-Current release: v1.2.0, 140 artifacts (136 primary, 3 positioning, 1 method),
-cutoff 2026-10-02. The prepared manuscript matches this corpus; the public arXiv
-replacement remains the author's responsibility. See RELEASE_STATUS.md.
+TRG(M) is a reporting framework for real-time voice agents. The optional research
+corpus stays local and ignored; do not track or force-add its files. Framework
+installation, fixtures and CI must work without it. Preserve existing local data.
+Historical v1.2.0 archives retain 140 artifacts (136 primary, 3 positioning,
+1 method), cutoff 2026-10-02. Do not rewrite history or frozen manifests to hide
+missing research assets. See RELEASE_STATUS.md for publication limitations.
 
 ## Release invariants
 
@@ -17,7 +19,8 @@ replacement remains the author's responsibility. See RELEASE_STATUS.md.
 
 ## Independent versions
 
-Package/corpus: 1.2.0. TRG reporting schema: 2. Optional measurement protocol:
+Package: 1.2.0. Historical research archive: v1.2.0. TRG reporting schema: 2.
+Optional measurement protocol:
 TRG-Ref 0.1. These versions are not interchangeable. A checker pass confirms
 reporting structure, not evidence truth, measurement validity or system safety.
 
@@ -31,14 +34,18 @@ The synthetic reference log is software-test data and never leaderboard evidence
 ```bash
 python -m unittest discover -s tests -v
 python scripts/check_zh_readme.py
+python scripts/verify_release.py --framework
 python -m trg_eval.protocol protocol/synthetic_smoke.jsonl > /tmp/trg-smoke.json
 python scripts/validate_trg.py trg/trg_report_template.yaml  # expected failure
 python scripts/validate_trg.py trg/trg_example_nemotron.yaml # expected success
-python scripts/build_leaderboard.py
 ```
 
-The generated leaderboard must not change without an intentional report change.
-No PDFs may be tracked. CI also checks corpus roles, joins and hashes.
+No PDFs or corpus files may be tracked. Framework mode explicitly does not verify
+the research archive. With the complete historical data supplied locally, run
+`python scripts/verify_release.py` and `python scripts/build_benchmark_map.py --check`
+for research verification. Missing or corrupt archive files must not be reported
+as verified. Research generation is a separate local workflow, not a framework
+CI prerequisite; do not overwrite frozen outputs without an intentional change.
 
 ## Hosted demo and scientific claims
 

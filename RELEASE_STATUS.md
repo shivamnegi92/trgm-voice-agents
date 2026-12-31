@@ -1,6 +1,6 @@
 # Publication and release status — v1.2.0
 
-Prepared 2026-11-16. Distinguish the following independently versioned surfaces:
+Prepared 2026-11-16. This describes the historical v1.2.0 research release, not a claim that its data ships in the current framework checkout. The corpus now stays local and ignored; historical releases and Git history remain unchanged. Framework-only checks explicitly exclude archive verification. Distinguish the following independently versioned surfaces:
 
 | Surface | Matching snapshot | Remaining boundary |
 |---|---|---|

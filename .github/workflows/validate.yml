@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install pyyaml
+      - name: Install framework
+        run: pip install .
 
       # Hard guard. PDFs remain excluded irrespective of individual licences; a
       # committed PDF is a licensing problem, not an untidy repo.
@@ -29,55 +29,10 @@ jobs:
             exit 1
           fi
 
-      - name: Corpus integrity
-        run: |
-          python3 - <<'PY'
-          import csv, json, sys, yaml
-
-          rows = list(csv.DictReader(open("corpus/voice_agent_corpus.csv")))
-          data = json.load(open("corpus/voice_agent_corpus.json"))
-          metadata = yaml.safe_load(open("corpus/join_overrides.yaml"))
-          expected = metadata["revision"]
-          fail = []
-
-          if rows != data:
-              fail.append("csv/json records differ")
-          if len(rows) != expected["total"]:
-              fail.append(f"expected {expected['total']} total sources, found {len(rows)}")
-
-          primary = sum(1 for r in rows if r["corpus_role"] == "primary")
-          if primary != expected["primary"]:
-              fail.append(f"expected {expected['primary']} primary sources, found {primary}")
-          for role in ("positioning", "method"):
-              if sum(r["corpus_role"] == role for r in rows) != expected[role]:
-                  fail.append(f"incorrect {role} source count")
-
-          ids = [r["paper_id"] for r in rows]
-          if set(ids) != set(metadata["records"]):
-              fail.append("corpus and explicit source records disagree")
-          if len(set(ids)) != len(ids):
-              fail.append("duplicate paper_id values")
-
-          hashes = [r["pdf_sha256"] for r in rows]
-          if len(set(hashes)) != len(hashes):
-              fail.append("duplicate pdf_sha256 values")
-
-          prefixes = ("arXiv:", "doi:", "aclanthology:", "isca:")
-          bad = [r["paper_id"] for r in rows
-                 if not r["identifier"].startswith(prefixes)]
-          if bad:
-              fail.append(f"unresolvable identifiers: {bad}")
-
-          for f in fail:
-              print(f"ERROR: {f}")
-          print(f"checked {len(rows)} rows, {primary} primary")
-          sys.exit(1 if fail else 0)
-          PY
-
       - name: Release metadata and manifest
         run: |
           python3 scripts/check_zh_readme.py
-          python3 scripts/verify_release.py
+          python3 scripts/verify_release.py --framework
 
       - name: Reference protocol regression and synthetic smoke checks
         run: |
@@ -105,11 +60,18 @@ jobs:
           done
           echo "TRG validator OK in both directions"
 
-      - name: Leaderboard regenerates cleanly
+      - name: Leaderboard renderer works without research data
         run: |
-          python3 scripts/build_leaderboard.py
-          git diff --exit-code corpus/leaderboard.md corpus/leaderboard.csv || \
-            (echo "::error::corpus/leaderboard.{md,csv} is stale - run scripts/build_leaderboard.py and commit the result" && exit 1)
+          python3 - <<'PY'
+          from trg_eval.leaderboard import load_reports, to_csv, to_markdown
+          rows = load_reports("trg")
+          assert rows and all(row["errors"] == 0 for row in rows)
+          assert len(to_csv(rows).splitlines()) == len(rows) + 1
+          assert len(to_markdown(rows).splitlines()) == len(rows) + 2
+          print(f"Rendered {len(rows)} example reports in memory; no research files required")
+          PY
 
-      - name: Benchmark map regenerates cleanly
-        run: python3 scripts/build_benchmark_map.py --check
+      # Optional local-research checks are intentionally NOT framework gates.
+      # With the frozen corpus supplied locally, run verify_release.py without
+      # --framework and build_benchmark_map.py --check. Neither is a claim made
+      # by this corpus-free CI job; unittest runs the archive check when present.

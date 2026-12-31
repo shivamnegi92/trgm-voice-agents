@@ -39,7 +39,7 @@ HEADER_HTML = """
   <a href="https://github.com/shivamnegi92/voice-agent-eval-corpus" target="_blank" style="text-decoration:none;">
     <span style="background:#1f2328;color:#fff;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;">GitHub repo</span>
   </a>
-  <a href="https://github.com/shivamnegi92/voice-agent-eval-corpus/blob/main/corpus/leaderboard.md" target="_blank" style="text-decoration:none;">
+  <a href="https://github.com/shivamnegi92/trgm-voice-agents/blob/v1.2.0/corpus/leaderboard.md" target="_blank" style="text-decoration:none;">
     <span style="background:#2563eb;color:#fff;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;">Full leaderboard on GitHub</span>
   </a>
 </div>
