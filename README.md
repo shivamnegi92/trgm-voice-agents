@@ -1,66 +1,70 @@
-# Voice Agent Evaluation Corpus + TRG Evaluation Pipeline
+# TRG(M): a reporting framework for real-time voice agents
 
 [**English**](README.md) | [简体中文](README.zh-CN.md)
 
-[![CI](https://github.com/shivamnegi92/voice-agent-eval-corpus/actions/workflows/validate.yml/badge.svg)](https://github.com/shivamnegi92/voice-agent-eval-corpus/actions/workflows/validate.yml)
+[![CI](https://github.com/shivamnegi92/trgm-voice-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/shivamnegi92/trgm-voice-agents/actions/workflows/validate.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22924302.svg)](https://doi.org/10.5281/zenodo.22924302)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.30798-b31b1b.svg)](https://arxiv.org/abs/2609.30798)
 [![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20Space-TRG%20demo-blue)](https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval)
 [![License: CC BY 4.0 (data) / MIT (code)](https://img.shields.io/badge/license-CC--BY--4.0%20%2F%20MIT-lightgrey)](#licence)
-[![GitHub stars](https://img.shields.io/github/stars/shivamnegi92/voice-agent-eval-corpus?style=social)](https://github.com/shivamnegi92/voice-agent-eval-corpus/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/shivamnegi92/trgm-voice-agents?style=social)](https://github.com/shivamnegi92/trgm-voice-agents/stargazers)
 
-A verified, reproducible metadata corpus of **140 sources** on real-time voice
-agents, plus **TRG** (Timing-Recovery-Grounded): a minimum reporting standard,
-a compliance checker, and a baseline leaderboard for evaluating them.
+**TRG(M) is a reporting framework for real-time voice agents.** Bring the
+benchmark or test harness you already use. Use the report template, checklist,
+validator and reference protocol to make the results inspectable.
 
-**Release v1.2.0 (2026-11-16): 140 artifacts = 136 primary + 3 positioning +
-1 methodological source**, cutoff October 2, 2026. Includes 91 evaluation and
-11 meta-evaluation works, two-axis coding, TRG report version 2, and the optional
-TRG-Ref 0.1 measurement protocol/analyzer. Metadata and provenance match the
-prepared replacement manuscript. See [release notes](CHANGELOG.md).
-
-**arXiv replacement pending author upload.** The live preprint still predates
-this release; do not assume it contains these revisions. The original Zenodo
-concept archive may also lag the GitHub release. Use the exact
-[v1.2.0 release](https://github.com/shivamnegi92/voice-agent-eval-corpus/releases/tag/v1.2.0)
-and its checksum manifest for this snapshot. See [release status](RELEASE_STATUS.md).
-Use the concept DOI [10.5281/zenodo.22924302](https://doi.org/10.5281/zenodo.22924302)
-to discover the release family. For a reproducible study, record the exact
-version DOI, tag or commit used; a moving concept link does not freeze inputs.
-
-Companion resource to [*Evaluating Real-Time Voice Agents: A Survey from
-Component Quality to Grounded Outcomes*](https://arxiv.org/abs/2609.30798) (arXiv:2609.30798).
+**Timing. Recovery. Grounded outcome. Multiparty, where applicable.** Report the
+axes separately rather than hiding them behind a composite score. A checker pass
+confirms reporting requirements—not measurement truth, agent quality or safety.
 
 **Start here**
 
 | I want to... | Go to |
 |---|---|
-| See which voice-agent benchmarks measure timing, recovery, grounded outcomes or multiparty conduct, and with what evidence | [`BENCHMARKS.md`](BENCHMARKS.md): all 91 evaluation and 11 meta-evaluation works, one row each |
 | Add a reporting checklist to my own paper or benchmark | [`trg/TRG_CHECKLIST.md`](trg/TRG_CHECKLIST.md): Markdown and LaTeX blocks to paste in |
 | Check a filled-in report automatically | [`trg/trg_report_template.yaml`](trg/trg_report_template.yaml) + `python3 scripts/validate_trg.py` |
+| Understand the measurement landscape and supporting evidence | [`BENCHMARKS.md`](BENCHMARKS.md) and [research provenance](#research-and-provenance) |
 | Cite this work | [Citing](#citing) |
 
 **Try it without installing anything:** [Hugging Face Space](https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval)
 
-![TRG validator and leaderboard demo: a blank report fails, a real benchmarked system passes with a warning, then all four baseline systems get compared side by side](assets/demo.gif)
+[![Watch the TRG(M) reporting-framework walkthrough](assets/product-demo/trgm-product-walkthrough.jpg)](assets/product-demo/trgm-product-walkthrough.mp4)
 
-*Recorded with [VHS](https://github.com/charmbracelet/vhs); script at `assets/demo.tape`, regenerate with `vhs assets/demo.tape`.*
+**[Watch the 64-second product preview](assets/product-demo/trgm-product-walkthrough.mp4)** · [English captions](assets/product-demo/trgm-product-walkthrough.vtt)
+
+The video shows an unreleased report-builder preview using illustrative software-test
+data. It does not announce a hosted deployment or demonstrate real agent performance.
+The released workflow below remains available.
+
+<details><summary>Released command-line workflow</summary>
+
+![TRG validator and comparison-table CLI demonstration](assets/demo.gif)
+
+Recorded with [VHS](https://github.com/charmbracelet/vhs); regenerate with `vhs assets/demo.tape`.
+
+</details>
 
 ---
 
 ## Why this exists
 
-Two things in voice-agent research are unnecessarily hard:
+A fast reply can still leave the wrong booking in a calendar. A correction can
+sound successful while the old action still goes through. TRG(M) keeps these
+outcomes visible in separate reporting axes.
 
-1. **Knowing which papers exist and what each actually measures.** The
-   literature is split across speech foundation modelling, turn-taking
-   psycholinguistics, and agentic evaluation, which rarely cite one another.
-2. **Comparing systems.** Papers report whichever axis flatters them: latency,
-   or turn-taking accuracy, or task success, seldom together.
+The framework organizes what to report and checks whether required information is
+present. It does not replace your benchmark, run a live agent for you, or turn
+incomparable evaluations into a leaderboard score. The research collection and
+benchmark map provide traceable evidence for the reporting requirements.
 
-This repo addresses both: a structured corpus for (1), and TRG for (2).
+## Framework components
 
-## What ships here
+- **Report template and checklist:** [fill a report](trg/trg_report_template.yaml) and [check what to disclose](trg/TRG_CHECKLIST.md).
+- **Validator:** check reporting requirements with the [command-line tool](scripts/validate_trg.py).
+- **Reference protocol:** use the optional [measurement and offline-analysis protocol](protocol/README.md).
+- **Browser checker:** inspect reports in the [hosted Space](https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval); the product video above is a separate preview.
+
+<details><summary>Repository layout and supporting evidence</summary>
 
 ```
 BENCHMARKS.md                generated benchmark map (scripts/build_benchmark_map.py)
@@ -92,6 +96,8 @@ assets/                      demo.gif + demo.tape (the VHS script that recorded 
 pyproject.toml              pip-installable package (trg-validate, trg-leaderboard)
 ```
 
+</details>
+
 ## Reproducible measurements (TRG-Ref 0.1 preview)
 
 [**TRG-Ref 0.1**](protocol/README.md) is an optional companion protocol with
@@ -113,6 +119,28 @@ runs remain necessary; [the protocol](protocol/README.md) specifies that gate.
 
 Want to apply or challenge it? See [CONTRIBUTING.md](CONTRIBUTING.md) for a
 reproduction checklist, independent-use evidence requirements and a pilot invitation.
+
+## Research and provenance
+
+The framework is backed by a versioned research collection and benchmark map.
+
+**Release v1.2.0 (2026-11-16): 140 artifacts = 136 primary + 3 positioning +
+1 methodological source**, cutoff October 2, 2026. Includes 91 evaluation and
+11 meta-evaluation works, two-axis coding, TRG report version 2, and the optional
+TRG-Ref 0.1 measurement protocol/analyzer. Metadata and provenance match the
+prepared replacement manuscript. See [release notes](CHANGELOG.md).
+
+**arXiv replacement pending author upload.** The live preprint still predates
+this release; do not assume it contains these revisions. The original Zenodo
+concept archive may also lag the GitHub release. Use the exact
+[v1.2.0 release](https://github.com/shivamnegi92/trgm-voice-agents/releases/tag/v1.2.0)
+and its checksum manifest for this snapshot. See [release status](RELEASE_STATUS.md).
+Use the concept DOI [10.5281/zenodo.22924302](https://doi.org/10.5281/zenodo.22924302)
+to discover the release family. For a reproducible study, record the exact
+version DOI, tag or commit used; a moving concept link does not freeze inputs.
+
+Companion resource to [*Evaluating Real-Time Voice Agents: A Survey from
+Component Quality to Grounded Outcomes*](https://arxiv.org/abs/2609.30798) (arXiv:2609.30798).
 
 ## No PDFs here, by design
 
@@ -309,11 +337,11 @@ If you adopt TRG as a reporting standard, add your own system with
 `trg/trg_report_template.yaml`, or find a gap in the corpus, that's exactly
 the kind of use this was built for - a PR, a corpus correction, or a filled-in
 TRG report for a system not yet listed are all welcome, see
-[Discussions](https://github.com/shivamnegi92/voice-agent-eval-corpus/discussions)
+[Discussions](https://github.com/shivamnegi92/trgm-voice-agents/discussions)
 for a low-stakes place to start.
 
 If this saved you time, a star or link may help others discover it. Stars are
 not evidence of scientific adoption; verifiable applications and corrections
 are much more useful.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=shivamnegi92/voice-agent-eval-corpus&type=Date)](https://star-history.com/#shivamnegi92/voice-agent-eval-corpus&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=shivamnegi92/trgm-voice-agents&type=Date)](https://star-history.com/#shivamnegi92/trgm-voice-agents&Date)

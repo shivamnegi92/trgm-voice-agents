@@ -1,6 +1,8 @@
-# TRG(M) product walkthrough
+# TRG(M) reporting framework — product walkthrough
 
 [![Watch the captioned product walkthrough](trgm-product-walkthrough.jpg)](trgm-product-walkthrough.mp4)
+
+TRG(M) is a reporting framework for real-time voice agents.
 
 **Illustrative software-test data only.** This recording shows a report-builder
 preview, not a real agent benchmark or a public deployment announcement.
